@@ -1,14 +1,19 @@
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Xatspace - Galeria Oficial</title>
+    <title>Xatspace - Official Gallery</title>
 
     <style>
         :root {
             --main-color: #00d9ff;
             --bg-dark: #02050a;
+            --page-bg: #02050a;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-color: white;
+            --clock-bg: #000;
+            --border-color: #00d9ff;
         }
 
         body, html {
@@ -16,8 +21,8 @@
             padding: 0;
             width: 100%;
             height: 100%;
-            background-color: var(--bg-dark);
-            color: white;
+            background-color: var(--page-bg);
+            color: var(--text-color);
             font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
             display: flex;
@@ -36,6 +41,7 @@
             height: 100%;
             z-index: 1;
             background: radial-gradient(circle at center, #020a1a, #000);
+            transition: 0.5s;
         }
 
         .star {
@@ -61,13 +67,14 @@
         .main-card {
             position: relative;
             text-align: center;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--card-bg);
             padding: 40px;
             border-radius: 25px;
-            border: 2px solid var(--main-color);
+            border: 2px solid var(--border-color);
             box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
             backdrop-filter: blur(12px);
             width: 380px;
+            transition: 0.5s;
         }
 
         h1 {
@@ -101,14 +108,15 @@
             font-size: 1.8rem;
             color: #fff;
             letter-spacing: 3px;
-            background: #000;
+            background: var(--clock-bg);
             display: inline-block;
             padding: 10px 25px;
             border-radius: 5px;
-            border: 2px solid var(--main-color);
+            border: 2px solid var(--border-color);
             box-shadow: inset 0 0 15px var(--main-color);
             min-width: 180px;
             font-weight: bold;
+            transition: 0.5s;
         }
 
         .btn-main {
@@ -132,13 +140,14 @@
             width: 300px;
             max-height: 80vh;
             overflow-y: auto;
-            background: rgba(255, 255, 255, 0.05);
+            background: var(--card-bg);
             padding: 20px;
             border-radius: 25px;
-            border: 2px solid var(--main-color);
+            border: 2px solid var(--border-color);
             box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
             backdrop-filter: blur(12px);
             animation: fadeInRight 0.5s ease;
+            transition: 0.5s;
         }
 
         .lista-links::-webkit-scrollbar {
@@ -160,8 +169,8 @@
             padding: 12px;
             margin: 8px 0;
             background: transparent;
-            border: 1px solid white;
-            color: white;
+            border: 1px solid var(--text-color);
+            color: var(--text-color);
             text-decoration: none;
             font-size: 0.9rem;
             border-radius: 8px;
@@ -255,6 +264,42 @@
             text-transform: uppercase;
             letter-spacing: 1px;
         }
+
+        /* LIGHT THEME */
+        body.light-theme {
+            --main-color: #555555;
+            --page-bg: #f2f2f2;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --text-color: #222222;
+            --clock-bg: #ffffff;
+            --border-color: #555555;
+        }
+
+        body.light-theme #stars-bg {
+            background: radial-gradient(circle at center, #ffffff, #dddddd);
+        }
+
+        body.light-theme .star {
+            background: #777777;
+        }
+
+        body.light-theme .visitor-counter {
+            color: #222222;
+        }
+
+        body.light-theme .main-card,
+        body.light-theme .lista-links {
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-theme .btn-main {
+            color: white;
+        }
+
+        body.light-theme .btn-color {
+            color: #333333;
+            border-color: #555555;
+        }
     </style>
 </head>
 
@@ -263,7 +308,7 @@
 <div id="stars-bg"></div>
 
 <div id="copyright-alert">
-    Copyright - Acesso Proibido - Propriedade de Gabr (1777777)
+    Copyright - Unauthorized Access - Property of Gabr (1777777)
 </div>
 
 <div class="container-wrapper">
@@ -277,58 +322,60 @@
         </div>
 
         <button class="btn-main" onclick="abrirLista()">
-            Galeria de Xatspace
+            Xatspace Gallery
         </button>
 
-        <button class="btn-color" onclick="nextColor()">COR</button>
+        <button class="btn-color" id="themeButton" onclick="toggleTheme()">
+            💡 LIGHT MODE
+        </button>
     </div>
 
     <div id="listaLinks" class="lista-links">
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa/')">Xatspace - Perfil 1 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa/')">Xatspace - Profile 1 - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa2/')">Xatspace - Perfil 2 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa2/')">Xatspace - Profile 2 - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilCinza/')">Xatspace - Perfil 3 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilCinza/')">Xatspace - Profile 3 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')">Xatspace - Perfil 4 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')">Xatspace - Profile 4 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerde/')">Xatspace - Perfil 5 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerde/')">Xatspace - Profile 5 - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')">Xatspace - Perfil 6 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')">Xatspace - Profile 6 - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRoxo/')">Xatspace - Perfil 7 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRoxo/')">Xatspace - Profile 7 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilBranco/')">Xatspace - Perfil 8 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilBranco/')">Xatspace - Profile 8 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVideos/')">Xatspace - Perfil 9 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVideos/')">Xatspace - Profile 9 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilDourado/')">Xatspace - Perfil 10 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilDourado/')">Xatspace - Profile 10 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilFace/')">Xatspace - Perfil 11 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilFace/')">Xatspace - Profile 11 - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilHolografico/')">Xatspace - Perfil 12 - 1000 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilHolografico/')">Xatspace - Profile 12 - 1000 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')">Xatspace - Perfil 13 - 1000 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')">Xatspace - Profile 13 - 1000 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimples/')">Xatspace - Perfil 14 - 1700 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimples/')">Xatspace - Profile 14 - 1700 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilXatBook/')">Xatspace - Perfil - XatBook - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilXatBook/')">Xatspace - XatBook Profile - 1500 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs/')">Xatspace - Galeria de GIFs - 2000 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs/')">Xatspace - GIF Gallery - 2000 XATS</button>
 
-        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')">Xatspace - Galeria de GIFs 2 - 1500 XATS</button>
+        <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')">Xatspace - GIF Gallery 2 - 1500 XATS</button>
 
     </div>
 </div>
 
 <div id="viewer">
-    <button class="back-btn" onclick="fechar()">← Voltar</button>
+    <button class="back-btn" onclick="fechar()">← Back</button>
     <iframe id="frame"></iframe>
 </div>
 
 <script>
-    // Relógio dos Estados Unidos - Nova York
+    // United States - New York Clock
     function updateClock() {
         const now = new Date();
 
@@ -348,6 +395,7 @@
     setInterval(updateClock, 1000);
     window.addEventListener('load', updateClock);
 
+    // Copyright Alert
     function showCopyright(e) {
         if (e) e.preventDefault();
 
@@ -375,6 +423,7 @@
         }
     });
 
+    // Stars Background
     const bg = document.getElementById('stars-bg');
 
     for (let i = 0; i < 100; i++) {
@@ -387,26 +436,21 @@
         bg.appendChild(s);
     }
 
-    const cores = [
-        '#00d9ff',
-        '#ff007f',
-        '#00ff00',
-        '#ffff00',
-        '#ff4500',
-        '#9400d3',
-        '#ffffff',
-        '#ff0000',
-        '#0000ff',
-        '#00ced1'
-    ];
+    // Dark / Light Theme Toggle
+    function toggleTheme() {
+        const body = document.body;
+        const button = document.getElementById('themeButton');
 
-    let corAtual = 0;
+        body.classList.toggle('light-theme');
 
-    function nextColor() {
-        corAtual = (corAtual + 1) % cores.length;
-        document.documentElement.style.setProperty('--main-color', cores[corAtual]);
+        if (body.classList.contains('light-theme')) {
+            button.innerHTML = '🌙 DARK MODE';
+        } else {
+            button.innerHTML = '💡 LIGHT MODE';
+        }
     }
 
+    // Gallery
     function abrirLista() {
         const lista = document.getElementById('listaLinks');
 
@@ -414,6 +458,7 @@
             (lista.style.display === 'block') ? 'none' : 'block';
     }
 
+    // Open Profile
     function abrir(url) {
         const frame = document.getElementById('frame');
         const viewer = document.getElementById('viewer');
@@ -426,6 +471,7 @@
         }, 50);
     }
 
+    // Close Profile
     function fechar() {
         document.getElementById('viewer').style.display = 'none';
         document.getElementById('frame').src = '';
