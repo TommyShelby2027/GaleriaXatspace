@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <title>Xatspace - Galeria Oficial</title>
+
     <style>
         :root {
             --main-color: #00d9ff;
@@ -10,21 +12,44 @@
         }
 
         body, html {
-            margin: 0; padding: 0; width: 100%; height: 100%;
-            background-color: var(--bg-dark); color: white;
-            font-family: 'Segoe UI', sans-serif; overflow: hidden;
-            display: flex; justify-content: center; align-items: center;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             transition: 0.5s;
-            /* Proteção contra seleção de texto */
             user-select: none;
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
         }
 
-        #stars-bg { position: fixed; width: 100%; height: 100%; z-index: 1; background: radial-gradient(circle at center, #020a1a, #000); }
-        .star { position: absolute; background: white; border-radius: 50%; opacity: 0; animation: twinkle 3s infinite; }
-        @keyframes twinkle { 0%, 100% { opacity: 0; } 50% { opacity: 1; box-shadow: 0 0 10px white; } }
+        #stars-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at center, #020a1a, #000);
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; box-shadow: 0 0 10px white; }
+        }
 
         .container-wrapper {
             display: flex;
@@ -35,15 +60,23 @@
 
         .main-card {
             position: relative;
-            text-align: center; background: rgba(255, 255, 255, 0.05);
-            padding: 40px; border-radius: 25px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 25px;
             border: 2px solid var(--main-color);
             box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
             backdrop-filter: blur(12px);
             width: 380px;
         }
 
-        h1 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 0 0 15px var(--main-color); letter-spacing: 2px; text-transform: uppercase; }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 15px var(--main-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
 
         .counter-container {
             margin-bottom: 20px;
@@ -64,9 +97,14 @@
         }
 
         .visitor-counter {
-            font-family: 'Courier New', monospace; font-size: 1.8rem; color: #fff;
-            letter-spacing: 3px; background: #000;
-            display: inline-block; padding: 10px 25px; border-radius: 5px; 
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            color: #fff;
+            letter-spacing: 3px;
+            background: #000;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 5px;
             border: 2px solid var(--main-color);
             box-shadow: inset 0 0 15px var(--main-color);
             min-width: 180px;
@@ -74,59 +112,127 @@
         }
 
         .btn-main {
-            display: block; width: 100%; padding: 18px;
-            background: var(--main-color); border: none;
-            color: #000; font-size: 1.1rem; font-weight: bold;
-            border-radius: 12px; text-transform: uppercase;
-            transition: 0.3s; cursor: pointer;
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: var(--main-color);
+            border: none;
+            color: #000;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            cursor: pointer;
             box-shadow: 0 0 15px var(--main-color);
         }
 
-        /* Lista na Direita com Barra de Rolagem */
         .lista-links {
-            display: none; 
+            display: none;
             width: 300px;
             max-height: 80vh;
             overflow-y: auto;
             background: rgba(255, 255, 255, 0.05);
-            padding: 20px; border-radius: 25px;
+            padding: 20px;
+            border-radius: 25px;
             border: 2px solid var(--main-color);
             box-shadow: 0 0 30px rgba(0, 217, 255, 0.1);
             backdrop-filter: blur(12px);
             animation: fadeInRight 0.5s ease;
         }
 
-        /* Estilização da Scrollbar */
-        .lista-links::-webkit-scrollbar { width: 5px; }
-        .lista-links::-webkit-scrollbar-track { background: transparent; }
-        .lista-links::-webkit-scrollbar-thumb { background: var(--main-color); border-radius: 10px; }
+        .lista-links::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .lista-links::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .lista-links::-webkit-scrollbar-thumb {
+            background: var(--main-color);
+            border-radius: 10px;
+        }
 
         .btn-link {
-            display: block; width: 100%; padding: 12px; margin: 8px 0;
-            background: transparent; border: 1px solid white;
-            color: white; text-decoration: none; font-size: 0.9rem;
-            border-radius: 8px; transition: 0.2s; cursor: pointer;
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: 0.2s;
+            cursor: pointer;
             font-weight: bold;
             box-sizing: border-box;
         }
-        .btn-link:hover { border-color: var(--main-color); color: var(--main-color); background: rgba(255,255,255,0.05); }
+
+        .btn-link:hover {
+            border-color: var(--main-color);
+            color: var(--main-color);
+            background: rgba(255,255,255,0.05);
+        }
 
         .btn-color {
-            margin-top: 25px; padding: 8px 15px;
-            background: transparent; border: 1px solid var(--main-color);
-            color: var(--main-color); border-radius: 5px;
-            cursor: pointer; font-size: 0.8rem; text-transform: uppercase;
-            transition: 0.3s; font-weight: bold;
+            margin-top: 25px;
+            padding: 8px 15px;
+            background: transparent;
+            border: 1px solid var(--main-color);
+            color: var(--main-color);
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+            font-weight: bold;
         }
 
-        @keyframes fadeInRight { 
-            from { opacity: 0; transform: translateX(20px); } 
-            to { opacity: 1; transform: translateX(0); } 
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
         }
 
-        #viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; background: black; }
-        iframe { width: 100%; height: 100%; border: none; }
-        .back-btn { position: fixed; top: 20px; left: 20px; z-index: 110; padding: 10px 25px; background: var(--main-color); color: #000; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-transform: uppercase; }
+        #viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: black;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 110;
+            padding: 10px 25px;
+            background: var(--main-color);
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
 
         #copyright-alert {
             display: none;
@@ -151,44 +257,68 @@
         }
     </style>
 </head>
+
 <body oncontextmenu="return showCopyright(event)">
 
 <div id="stars-bg"></div>
 
-<div id="copyright-alert">Copyright - Acesso Proibido - Propriedade de Gabr (1777777)</div>
+<div id="copyright-alert">
+    Copyright - Acesso Proibido - Propriedade de Gabr (1777777)
+</div>
 
 <div class="container-wrapper">
+
     <div class="main-card">
         <h1>Xatspace</h1>
-        
+
         <div class="counter-container">
-            <span class="label-visitas">Brasil - São Paulo</span>
+            <span class="label-visitas">USA - New York</span>
             <div class="visitor-counter" id="clock-display">00:00:00</div>
         </div>
 
-        <button class="btn-main" onclick="abrirLista()">Galeria de Xatspace</button>
-        
+        <button class="btn-main" onclick="abrirLista()">
+            Galeria de Xatspace
+        </button>
+
         <button class="btn-color" onclick="nextColor()">COR</button>
     </div>
 
     <div id="listaLinks" class="lista-links">
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa/')">Xatspace - Perfil 1 - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa2/')">Xatspace - Perfil 2 - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilCinza/')">Xatspace - Perfil 3 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')">Xatspace - Perfil 4 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerde/')">Xatspace - Perfil 5 - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')">Xatspace - Perfil 6 - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRoxo/')">Xatspace - Perfil 7 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilBranco/')">Xatspace - Perfil 8 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVideos/')">Xatspace - Perfil 9 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilDourado/')">Xatspace - Perfil 10 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilFace/')">Xatspace - Perfil 11 - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilHolografico/')">Xatspace - Perfil 12 - 1000 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')">Xatspace - Perfil 13 - 1000 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimples/')">Xatspace - Perfil 14 - 1700 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilXatBook/')">Xatspace - Perfil - XatBook - 1500 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs/')">Xatspace - Galeria de GIFs - 2000 XATS</button>
+
         <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')">Xatspace - Galeria de GIFs 2 - 1500 XATS</button>
+
     </div>
 </div>
 
@@ -198,33 +328,56 @@
 </div>
 
 <script>
+    // Relógio dos Estados Unidos - Nova York
     function updateClock() {
         const now = new Date();
-        const options = { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
-        const brasilTime = new Intl.DateTimeFormat('pt-BR', options).format(now);
-        document.getElementById('clock-display').innerText = brasilTime;
+
+        const options = {
+            timeZone: 'America/New_York',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        };
+
+        const usaTime = new Intl.DateTimeFormat('en-US', options).format(now);
+
+        document.getElementById('clock-display').innerText = usaTime;
     }
+
     setInterval(updateClock, 1000);
     window.addEventListener('load', updateClock);
 
     function showCopyright(e) {
         if (e) e.preventDefault();
+
         const alertBox = document.getElementById('copyright-alert');
         alertBox.style.display = 'block';
+
         setTimeout(() => {
             alertBox.style.display = 'none';
         }, 2000);
+
         return false;
     }
 
     document.addEventListener('keydown', function(e) {
-        if ((e.ctrlKey && (e.keyCode === 85 || e.keyCode === 73 || e.keyCode === 83 || e.keyCode === 67)) || e.keyCode === 123) {
+        if (
+            (e.ctrlKey && (
+                e.keyCode === 85 ||
+                e.keyCode === 73 ||
+                e.keyCode === 83 ||
+                e.keyCode === 67
+            )) ||
+            e.keyCode === 123
+        ) {
             showCopyright(e);
         }
     });
 
     const bg = document.getElementById('stars-bg');
-    for(let i=0; i<100; i++) {
+
+    for (let i = 0; i < 100; i++) {
         let s = document.createElement('div');
         s.className = 'star';
         s.style.left = Math.random() * 100 + 'vw';
@@ -234,7 +387,19 @@
         bg.appendChild(s);
     }
 
-    const cores = ['#00d9ff', '#ff007f', '#00ff00', '#ffff00', '#ff4500', '#9400d3', '#ffffff', '#ff0000', '#0000ff', '#00ced1'];
+    const cores = [
+        '#00d9ff',
+        '#ff007f',
+        '#00ff00',
+        '#ffff00',
+        '#ff4500',
+        '#9400d3',
+        '#ffffff',
+        '#ff0000',
+        '#0000ff',
+        '#00ced1'
+    ];
+
     let corAtual = 0;
 
     function nextColor() {
@@ -244,13 +409,17 @@
 
     function abrirLista() {
         const lista = document.getElementById('listaLinks');
-        lista.style.display = (lista.style.display === 'block') ? 'none' : 'block';
+
+        lista.style.display =
+            (lista.style.display === 'block') ? 'none' : 'block';
     }
 
     function abrir(url) {
         const frame = document.getElementById('frame');
         const viewer = document.getElementById('viewer');
-        frame.src = "about:blank"; 
+
+        frame.src = "about:blank";
+
         setTimeout(() => {
             frame.src = url + "?v=" + Date.now();
             viewer.style.display = 'block';
