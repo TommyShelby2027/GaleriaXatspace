@@ -227,6 +227,9 @@ h1 {
     gap: 16px;
     animation: reveal .35s ease both;
 }
+.lista-links.hidden {
+    display: none;
+}
 .design-card {
     min-width: 0;
     overflow: hidden;
@@ -422,8 +425,8 @@ body.light-theme .design-card:hover { border-color: rgba(20,24,32,.38); }
         <aside class="hero-side">
             <div class="side-index"><span>Collection</span><strong>01 / 19</strong></div>
             <div class="side-rule"></div>
-            <button class="launch-button" onclick="abrirLista()">
-                <span>Xatspace Gallery</span><span class="arrow">↗</span>
+            <button class="launch-button" id="galleryToggle" onclick="abrirLista()" aria-expanded="true" aria-controls="listaLinks">
+                <span>Xatspace Gallery</span><span class="arrow" id="galleryToggleArrow">⌃</span>
             </button>
         </aside>
     </section>
@@ -601,10 +604,20 @@ function toggleTheme() {
 }
 
 function abrirLista() {
-    document.getElementById('listaLinks').scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-    });
+    const lista = document.getElementById('listaLinks');
+    const button = document.getElementById('galleryToggle');
+    const arrow = document.getElementById('galleryToggleArrow');
+    const isHidden = lista.classList.toggle('hidden');
+
+    button.setAttribute('aria-expanded', String(!isHidden));
+    arrow.textContent = isHidden ? '↗' : '⌃';
+
+    if (!isHidden) {
+        lista.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
 }
 
 function abrir(url) {
