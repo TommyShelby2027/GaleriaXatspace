@@ -222,42 +222,74 @@ h1 {
 }
 .section-heading span { color: var(--muted); font-size: 11px; }
 .lista-links {
-    display: none;
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 16px;
     animation: reveal .35s ease both;
 }
-.lista-links.open { display: grid; }
-.btn-link {
+.design-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: transform .22s ease, border-color .22s ease, background .22s ease;
+}
+.design-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,.42);
+    background: var(--surface-2);
+}
+.preview-window {
     position: relative;
-    min-height: 72px;
+    height: 225px;
+    overflow: hidden;
+    background: #0b0c10;
+    border-bottom: 1px solid var(--line);
+}
+.preview-window iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    background: #0b0c10;
+}
+.preview-window::after {
+    content: "OPEN PREVIEW  ↗";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 7px 10px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 999px;
+    background: rgba(8,9,13,.78);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    backdrop-filter: blur(8px);
+}
+.design-info {
+    min-height: 66px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 15px 17px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface);
-    color: var(--text);
-    text-align: left;
+    gap: 10px;
+    padding: 13px 15px;
+}
+.design-name {
     font-size: 11px;
     font-weight: 700;
     line-height: 1.5;
-    cursor: pointer;
-    transition: border-color .2s, transform .2s, background .2s;
 }
-.btn-link::after {
-    content: "↗";
+.design-arrow {
     flex: 0 0 auto;
     color: var(--muted);
     font-size: 17px;
-    font-weight: 400;
-}
-.btn-link:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255,255,255,.42);
-    background: var(--surface-2);
 }
 .footer {
     display: flex;
@@ -334,7 +366,7 @@ body.light-theme .ambient {
       radial-gradient(ellipse at 76% 12%, rgba(80,90,110,.09), transparent 34%),
       radial-gradient(ellipse at 12% 86%, rgba(104,110,130,.07), transparent 32%);
 }
-body.light-theme .btn-link:hover { border-color: rgba(20,24,32,.38); }
+body.light-theme .design-card:hover { border-color: rgba(20,24,32,.38); }
 @keyframes reveal {
     from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
@@ -357,7 +389,6 @@ body.light-theme .btn-link:hover { border-color: rgba(20,24,32,.38); }
 }
 @media (max-width: 420px) {
     .lista-links { grid-template-columns: 1fr; }
-    .btn-link { min-height: 60px; }
     .footer { flex-direction: column; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -403,25 +434,120 @@ body.light-theme .btn-link:hover { border-color: rgba(20,24,32,.38); }
             <span>19 Designs</span>
         </div>
         <div id="listaLinks" class="lista-links">
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa/')">Xatspace - Profile 1 - 1200 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa2/')">Xatspace - Profile 2 - 1200 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilCinza/')">Xatspace - Profile 3 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')">Xatspace - Profile 4 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerde/')">Xatspace - Profile 5 - 1300 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')">Xatspace - Profile 6 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilRoxo/')">Xatspace - Profile 7 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilBranco/')">Xatspace - Profile 8 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVideos/')">Xatspace - Profile 9 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilDourado/')">Xatspace - Profile 10 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilFace/')">Xatspace - Profile 11 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilHolografico/')">Xatspace - Profile 12 - 1000 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')">Xatspace - Profile 13 - 1000 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimples/')">Xatspace - Profile 14 - 1200 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilBrancoModerno/')">Xatspace - Profile 15 - 1800 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilVermelho/')">Xatspace - Profile 16 - 1200 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/PerfilXatBook/')">Xatspace - XatBook Profile 17 - 1500 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs/')">Xatspace - GIF Gallery 18 - 1800 XATS</button>
-            <button class="btn-link" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')">Xatspace - GIF Gallery 2 19 - 1500 XATS</button>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilRosa/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilRosa/" title="Preview - Xatspace - Profile 1 - 1200 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 1 - 1200 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilRosa2/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilRosa2/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilRosa2/" title="Preview - Xatspace - Profile 2 - 1200 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 2 - 1200 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilCinza/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilCinza/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilCinza/" title="Preview - Xatspace - Profile 3 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 3 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilAmarelo/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilAmarelo/" title="Preview - Xatspace - Profile 4 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 4 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerde/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilVerde/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilVerde/" title="Preview - Xatspace - Profile 5 - 1300 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 5 - 1300 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilVerdeClaro/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilVerdeClaro/" title="Preview - Xatspace - Profile 6 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 6 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilRoxo/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilRoxo/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilRoxo/" title="Preview - Xatspace - Profile 7 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 7 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilBranco/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilBranco/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilBranco/" title="Preview - Xatspace - Profile 8 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 8 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilVideos/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilVideos/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilVideos/" title="Preview - Xatspace - Profile 9 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 9 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilDourado/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilDourado/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilDourado/" title="Preview - Xatspace - Profile 10 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 10 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilFace/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilFace/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilFace/" title="Preview - Xatspace - Profile 11 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 11 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilHolografico/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilHolografico/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilHolografico/" title="Preview - Xatspace - Profile 12 - 1000 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 12 - 1000 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilSimplesAmarelo/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilSimplesAmarelo/" title="Preview - Xatspace - Profile 13 - 1000 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 13 - 1000 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilSimples/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilSimples/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilSimples/" title="Preview - Xatspace - Profile 14 - 1200 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 14 - 1200 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilBrancoModerno/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilBrancoModerno/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilBrancoModerno/" title="Preview - Xatspace - Profile 15 - 1800 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 15 - 1800 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilVermelho/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilVermelho/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilVermelho/" title="Preview - Xatspace - Profile 16 - 1200 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - Profile 16 - 1200 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/PerfilXatBook/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/PerfilXatBook/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/PerfilXatBook/" title="Preview - Xatspace - XatBook Profile 17 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - XatBook Profile 17 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/GaleriaGifs/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/GaleriaGifs/" title="Preview - Xatspace - GIF Gallery 18 - 1800 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - GIF Gallery 18 - 1800 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
+            <article class="design-card" role="button" tabindex="0" onclick="abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrir('https://tommyshelby2027.github.io/GaleriaGifs2/')}">
+                <div class="preview-window">
+                    <iframe src="https://tommyshelby2027.github.io/GaleriaGifs2/" title="Preview - Xatspace - GIF Gallery 2 19 - 1500 XATS" loading="lazy" tabindex="-1"></iframe>
+                </div>
+                <div class="design-info"><span class="design-name">Xatspace - GIF Gallery 2 19 - 1500 XATS</span><span class="design-arrow">↗</span></div>
+            </article>
         </div>
     </section>
 
@@ -475,11 +601,10 @@ function toggleTheme() {
 }
 
 function abrirLista() {
-    const lista = document.getElementById('listaLinks');
-    const isOpen = lista.classList.toggle('open');
-    if (isOpen) {
-        lista.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    document.getElementById('listaLinks').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
 }
 
 function abrir(url) {
